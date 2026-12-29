@@ -4,13 +4,19 @@ Hubschrauber-Autobattler fürs Handy, Ableger von Heiße Kufen. Du bist nur der 
 
 ## Spielprinzip
 - **Weg zeichnen:** Finger auf den Hubschrauber, Linie ziehen. Am Ende und an jedem Punkt der Linie legst du fest, was passiert: Absetzen, Angriff, Aufnehmen, Kreisen, Versorgen.
-- **Umplanen:** Linie anfassen und neu ziehen, auch mitten im Flug. Antippen setzt einen weiteren Punkt. Kurzer Weg: Ziel antippen.
+- **Mehrere Halte:** Vom letzten Punkt weiterziehen oder die Karte antippen („Danach“). So entsteht eine Kette, zum Beispiel absetzen, woanders zwei Minuten kreisen, dann ins Lager. Die Kette steht unten als Leiste, jeder Halt lässt sich antippen und ändern. „Weiter“ überspringt den Rest eines Kreises oder Angriffs.
+- **Umplanen:** Linie anfassen und neu ziehen, auch mitten im Flug. Antippen setzt einen weiteren Punkt. „Stattdessen“ ersetzt den ganzen Auftrag.
+- **Flugbild:** Aus der Zeichnung wird vorab eine komplette Flugbahn mit Tempo, Höhe und Schräglage gerechnet. Weite Kurven werden geglättet, eine enge Umkehr wird als J-Hook geflogen, ebenso ein hakenförmiges Ende vor der Landung.
 - **Schleife:** Der Hubschrauber fliegt denselben Weg immer wieder.
 - **Truppen** steigen im Lager zu. Was du absetzt, bestimmt, was dort passiert: Stoßtrupps nehmen Zone und Außenposten, Panzerjäger gehen auf Fahrzeuge und FOBs, Fliegerfäuste sperren den Luftraum, Scharfschützen halten Höhen, Pioniere bauen am Absetzpunkt eine FOB.
 - **Bodentruppen** handeln selbstständig: Sie bauen bis zu zwei FOBs, erobern Außenposten, schützen eigene Stellungen, greifen gegnerische FOBs an und kämpfen um die Zone.
 - **Flugabwehr:** Bekannte Stellungen sind rot schraffiert. Höhenrücken werfen Schatten, dahinter bist du sicher. Flugabwehrpanzer wechseln die Stellung.
 - **Schäden:** Rumpf, Rotor, Triebwerk und Heckrotor werden einzeln getroffen. Lenkwaffen gehen meist ins Triebwerk. Schäden kosten Tempo, das Triebwerk raucht erst hell, dann schwarz, und es kann Feuer ausbrechen. Triebwerk aus: Notlandung, die Leute steigen aus. Heckrotor weg: Trudeln. Rotor bricht: Absturz. Schwerer Volltreffer: Explosion in der Luft. Am Platz wird repariert.
 - **Automatische Umkehr:** Nach dem Auftrag, bei leerer Munition und bei schwerem Schaden fliegt er von selbst zurück, bei Schaden zum nächsten Platz, auch an eine FOB. Ein neuer Befehl geht immer vor. In den Einstellungen lässt sich die Umkehr bei Schaden abschalten.
+- **Täuschkörper:** Jede Maschine hat eine Ladung. Sie wirkt drei Sekunden gegen alles, was anfliegt.
+- **Wartung:** Im Lager und an der FOB wird repariert, aufmunitioniert und nachgefüllt. Das dauert, erst danach startet er. „Sofort los“ bricht ab.
+- **Ausbau:** Täuschkörper, Abgaskühler, Panzerung, Triebwerk und Munition je Maschine, eingebaut im Lager.
+- **Bordschützen** an den Türen decken jeweils ihre Seite und schießen auch während des Absetzens.
 - **Geld:** fürs Absetzen (am Brennpunkt mehr), für Abschüsse, ein Anteil für Abschüsse abgesetzter Trupps. Das passive Einkommen reicht etwa alle vier Minuten für einen Little Bird.
 - **Sieg:** Wer die meisten Leute in der Zone hat, bekommt alle fünf Sekunden einen Punkt. In der Hot Zone zählt jeder doppelt.
 

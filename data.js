@@ -26,7 +26,9 @@ HK.W = {
   samv:   { r: 285, cd: 14, n: 1, acc: .92, d: [0, 0, 0, 165], proj: 'sam', v: 118, air: 1, lock: 1.4 },
   sam:    { r: 380, cd: 10, n: 1, acc: .95, d: [0, 0, 0, 185], proj: 'sam', v: 132, air: 1, lock: 1.3 },
   // Bordwaffen. arc = halber Schusswinkel zur Nase
-  door:   { r: 105, cd: 1.15, n: 6, acc: .24, d: [10, 5, .5, 3.5], snd: 'mg' },
+  // side = Waffe in der Seitentür mit eigenem Schützen: die erste rechts, die zweite links
+  door:   { r: 108, cd: 1.1, n: 6, acc: .24, d: [10, 5, .5, 3.5], snd: 'mg', arc: 1.15, side: 1 },
+  dmini:  { r: 122, cd: .95, n: 9, acc: .23, d: [10, 6, .6, 4.5], snd: 'mini', arc: 1.2, side: 1 },
   bmg:    { r: 130, cd: 1.2, n: 6, acc: .32, d: [12, 11, 2, 6], snd: 'hmg', arc: 1.2, mag: 70 },
   mini:   { r: 135, cd: 1, n: 9, acc: .3, d: [10, 7, .7, 6], snd: 'mini', arc: 1.3, mag: 80 },
   chain:  { r: 165, cd: 1.4, n: 5, acc: .42, d: [24, 31, 16, 16], snd: 'ac', sp: 2.4, arc: 1.7, mag: 60 },
@@ -75,8 +77,8 @@ const INF = ['sturm', 'jagd', 'flieger', 'scharf', 'pio'];
 HK.A = {
   // ---- Nordstern
   bird:    { t: 0, name: 'Little Bird', role: 'T', hp: 270, sp: 54, cost: 600, fl: 2, R: 5, w: [], seat: 4, kit: INF, txt: 'Klein, schnell, billig. Der Trupp sitzt außen auf den Bänken und ist sofort unten.' },
-  hawk:    { t: 0, name: 'Black Hawk', role: 'T', hp: 500, sp: 47, cost: 1150, fl: 3, R: 9, w: ['door'], seat: 8, kit: INF, txt: 'Arbeitstier mit Bordschützen an beiden Türen.' },
-  chinook: { t: 0, name: 'Chinook', role: 'T', hp: 820, sp: 45, cost: 1950, fl: 4, R: 13, w: ['door'], seat: 14, kit: [...INF, 'jeep'], txt: 'Zwei Rotoren, große Heckrampe, 14 Soldaten auf einmal.' },
+  hawk:    { t: 0, name: 'Black Hawk', role: 'T', hp: 500, sp: 47, cost: 1150, fl: 3, R: 9, w: ['dmini', 'dmini'], seat: 8, kit: INF, txt: 'Arbeitstier. An beiden Türen sitzt ein Schütze mit Minigun.' },
+  chinook: { t: 0, name: 'Chinook', role: 'T', hp: 820, sp: 45, cost: 1950, fl: 4, R: 13, w: ['door', 'door'], seat: 14, kit: [...INF, 'jeep'], txt: 'Zwei Rotoren, große Heckrampe, 14 Soldaten auf einmal.' },
   crane:   { t: 0, name: 'Skycrane', role: 'T', hp: 700, sp: 38, cost: 1800, fl: 3, R: 12, w: [], seat: 0, sling: 1, kit: ['apc', 'tank', 'flak', 'jeep'], txt: 'Fliegender Kran. Setzt schweres Gerät direkt an der Front ab.' },
   kiowa:   { t: 0, name: 'Kiowa', role: 'K', hp: 320, sp: 49, cost: 1000, fl: 2, R: 7, w: ['bmg', 'atgm'], txt: 'Leichter Aufklärer mit Mastvisier. Sieht weit, trifft Fahrzeuge.' },
   viper:   { t: 0, name: 'Viper', role: 'K', hp: 500, sp: 51, cost: 1700, fl: 3, R: 9, w: ['chain', 'hrock'], txt: 'Schmal, wendig, viele Raketen gegen Infanterie.' },
@@ -84,7 +86,7 @@ HK.A = {
   comanche: { t: 0, name: 'Comanche', role: 'K', hp: 480, sp: 53, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber: Flugabwehr erfasst ihn erst auf halbe Entfernung.' },
   // ---- Karsk
   hoplite: { t: 1, name: 'Hoplite', role: 'T', hp: 330, sp: 47, cost: 700, fl: 2, R: 7, w: ['door'], seat: 6, kit: INF, txt: 'Alter, zäher Kleintransporter mit einem MG in der Tür.' },
-  helix:   { t: 1, name: 'Helix', role: 'T', hp: 540, sp: 46, cost: 1200, fl: 3, R: 8, w: ['door'], seat: 8, kit: INF, txt: 'Zwei Rotoren übereinander, kein Heckrotor. Passt in kleine Lücken.' },
+  helix:   { t: 1, name: 'Helix', role: 'T', hp: 540, sp: 46, cost: 1200, fl: 3, R: 8, w: ['door', 'door'], seat: 8, kit: INF, txt: 'Zwei Rotoren übereinander, kein Heckrotor. Passt in kleine Lücken.' },
   hip:     { t: 1, name: 'Hip', role: 'T', hp: 640, sp: 44, cost: 1700, fl: 3, R: 11, w: ['hrock'], seat: 14, kit: [...INF, 'jeep'], txt: 'Transporter mit Raketenbehältern. Schießt sich den Landeplatz selbst frei.' },
   halo:    { t: 1, name: 'Halo', role: 'T', hp: 1080, sp: 39, cost: 2200, fl: 4, R: 16, w: [], seat: 14, kit: ['apc', 'tank', 'flak', ...INF], txt: 'Der größte Hubschrauber im Spiel. Schluckt einen ganzen Panzer.' },
   salam:   { t: 1, base: 'hoplite', name: 'Salamandra', role: 'K', hp: 340, sp: 47, cost: 1000, fl: 2, R: 7, w: ['bmg', 'hrock'], txt: 'Bewaffnete Hoplite mit Raketenbehältern. Leichter Kampfhubschrauber für wenig Geld.' },
@@ -94,26 +96,40 @@ HK.A = {
   geist:   { t: 1, name: 'Geist', role: 'K', hp: 500, sp: 52, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber mit Koaxialrotor. Flugabwehr sieht ihn erst spät.' },
   // ---- Falkenried
   gazelle: { t: 2, name: 'Gazelle', role: 'T', hp: 230, sp: 57, cost: 500, fl: 2, R: 6, w: [], seat: 3, kit: INF, txt: 'Winzig und billig, dreht im Handumdrehen um.' },
-  huey:    { t: 2, name: 'Huey', role: 'T', hp: 430, sp: 44, cost: 850, fl: 2, R: 8, w: ['door'], seat: 8, kit: INF, txt: 'Der Teppichklopfer. Günstig, Bordschützen an den Türen.' },
-  nh90:    { t: 2, name: 'NH90', role: 'T', hp: 600, sp: 50, cost: 1600, fl: 4, R: 10, w: [], seat: 12, kit: [...INF, 'jeep'], txt: 'Moderner Transporter mit Heckrampe und vielen Täuschkörpern.' },
-  stallion: { t: 2, name: 'Stallion', role: 'T', hp: 860, sp: 45, cost: 2000, fl: 4, R: 12, w: ['door'], seat: 14, kit: ['wiesel', 'flak', ...INF], txt: 'CH-53: bringt zwei Wiesel im Laderaum oder 14 Soldaten.' },
+  huey:    { t: 2, name: 'Huey', role: 'T', hp: 430, sp: 44, cost: 850, fl: 2, R: 8, w: ['door', 'door'], seat: 8, kit: INF, txt: 'Der Teppichklopfer. Günstig, Bordschützen an den Türen.' },
+  nh90:    { t: 2, name: 'NH90', role: 'T', hp: 600, sp: 50, cost: 1600, fl: 4, R: 10, w: [], seat: 12, kit: [...INF, 'jeep'], txt: 'Moderner Transporter mit Heckrampe, schnell für seine Größe.' },
+  stallion: { t: 2, name: 'Stallion', role: 'T', hp: 860, sp: 45, cost: 2000, fl: 4, R: 12, w: ['door', 'door'], seat: 14, kit: ['wiesel', 'flak', ...INF], txt: 'CH-53: bringt zwei Wiesel im Laderaum oder 14 Soldaten.' },
   bo105:   { t: 2, name: 'BO 105', role: 'K', hp: 300, sp: 50, cost: 950, fl: 2, R: 7, w: ['atgm'], far: 1, txt: 'Lauert auf Abstand und trifft Panzer mit Lenkraketen.' },
   lynx:    { t: 2, name: 'Lynx', role: 'K', hp: 420, sp: 60, cost: 1500, fl: 3, R: 8, w: ['bmg', 'hrock'], seat: 4, kit: INF, txt: 'Schnellster Kampfhubschrauber. Setzt einen kleinen Trupp ab und bleibt.' },
   tiger:   { t: 2, name: 'Tiger', role: 'K', hp: 580, sp: 49, cost: 2150, fl: 4, R: 9, w: ['chain', 'hrock', 'atgm'], txt: 'Schlanker Allrounder mit drei Waffenarten.' },
   kauz:    { t: 2, name: 'Kauz', role: 'K', hp: 470, sp: 54, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber: Flugabwehr erfasst ihn erst auf halbe Entfernung.' }
 };
-for (const k in HK.A) { const a = HK.A[k]; a.id = k; a.seat = a.seat || 0; a.kit = a.kit || [] }
+// Ausstieg: b Außenbank, t Seitentüren, r Heckrampe
+const AUS = { bird: 'b', chinook: 'r', hip: 'r', halo: 'r', nh90: 'r', stallion: 'r' };
+for (const k in HK.A) { const a = HK.A[k]; a.id = k; a.fl = 1; a.aus = AUS[k] || 't'; a.seat = a.seat || 0; a.kit = a.kit || [] }
 HK.fleet = t => Object.values(HK.A).filter(a => a.t === t);
 // Startaufstellung: drei Maschinen je Seite, ungefähr gleich viel wert
 HK.START = [['bird', 'hawk', 'kiowa'], ['hoplite', 'helix', 'salam'], ['huey', 'huey', 'bo105']];
 HK.MAXH = 6;
 
+// Ausbau einer Maschine: wird im Lager eingebaut. p = Preis als Anteil am Kaufpreis oder fest
+const teil = q => a => Math.round(a.cost * q / 10) * 10;
+HK.UP = {
+  fl: { n: 'Täuschkörper', s: 'eine Ladung mehr gegen Raketen', max: 2, p: (a, l) => [140, 220][l] },
+  ir: { n: 'Abgaskühler', s: 'Flugabwehr erfasst ihn erst später, Raketen treffen schlechter', max: 1, p: teil(.2) },
+  pz: { n: 'Panzerung', s: '35 % mehr Rumpf, Triebwerk und Rotor halten mehr aus', max: 1, p: teil(.22) },
+  tw: { n: 'Stärkeres Triebwerk', s: '12 % schneller', max: 1, p: teil(.16) },
+  mu: { n: 'Mehr Munition', s: 'die Hälfte mehr Schuss und Raketen', max: 1, p: teil(.14), w: 1 }
+};
+// Wartung am Platz in Sekunden: volle Reparatur, volle Munition, je Ladung Täuschkörper, je Einbau. An der FOB dauert alles länger
+HK.WART = { rep: 36, mun: 12, fl: 7, up: 12, fob: .6 };
+
 // Geld: passives Einkommen reicht alle vier Minuten für einen Little Bird
 HK.GELD = {
   start: 3050, passiv: 2.5,
-  kopf: 16, brenn: 14, fahrzeug: 130,       // je abgesetztem Soldaten, Aufschlag am Brennpunkt, je Fahrzeug
+  kopf: 19, brenn: 17, fahrzeug: 140,       // je abgesetztem Soldaten, Aufschlag am Brennpunkt, je Fahrzeug
   weit: 260,                                // so weit muss der Absetzpunkt vom Einladen entfernt sein
-  treffer: 1, heli: .35, trupp: .25, posten: 80, fob: 120   // Anteil am Wert je Abschuss; Anteil für Abschüsse abgesetzter Trupps
+  treffer: 1, heli: .38, trupp: .25, posten: 80, fob: 120   // Anteil am Wert je Abschuss; Anteil für Abschüsse abgesetzter Trupps
 };
 HK.DIFF = [
   { id: 0, name: 'Leicht', inc: .5, kraft: .74, think: 8, sloppy: .8, max: 4 },

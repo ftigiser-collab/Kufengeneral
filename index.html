@@ -104,6 +104,7 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #tipp{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:15px;line-height:1.35;text-align:center;pointer-events:none}
 #mess{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}#mess.rot{background:var(--sig)}#mess.pz{top:auto;bottom:10px}
 #wahl{position:absolute;left:0;top:0;display:flex;gap:4px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 3px 16px rgba(10,20,26,.35);z-index:3}
+#wahl{flex-wrap:wrap;max-width:calc(100% - 12px)}#wahl .kette{flex:1 0 100%;display:flex;gap:4px;background:var(--lo);border-radius:9px;padding:3px}#wahl .kette button{flex:1;width:auto;min-height:36px;border-radius:7px;color:var(--ink);font-size:15px}#wahl .kette button[aria-checked=true]{background:var(--ink);color:#fff}#wahl p{flex:1 0 100%;margin:2px 4px 0;font-size:14px;color:var(--soft)}#wahl .d{min-height:46px;width:auto;flex:1 0 auto;padding:0 11px}
 #wahl button{width:66px;min-height:58px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px/1 var(--eng);color:var(--c,var(--ink))}#wahl button svg{width:24px;height:24px}
 #wahl button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
 </style>
@@ -125,10 +126,13 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 .hk u{position:absolute;left:3px;top:3px;right:3px;display:flex;gap:2px;height:5px}.hk u s{flex:1;max-width:8px;border-radius:2px;background:#bac5cb}.hk u s.v{background:var(--ink)}
 .hk.frei em{color:var(--go)}.hk.rot em{color:var(--sig)}.hk.not{animation:rot .5s steps(2) infinite}@keyframes rot{50%{background:#ffc9c0}}
 .hk.neu{display:grid;place-content:center;justify-items:center;color:var(--soft);border:2px dashed #b9c4ca;background:none;font:700 13px/1.1 var(--eng)}.hk.neu svg{width:20px;height:20px}.hk.neu.kann{color:#fff;background:var(--go);border-color:var(--go)}
-.voll #bef{display:none}
-@media(min-width:760px){#fl{grid-template-columns:repeat(6,minmax(0,112px));flex:0 1 700px}#unten{display:flex;gap:12px;align-items:center}#bef{margin:0;order:2;flex:1 1 300px;max-width:520px}#bef button{min-height:56px}.hk img{height:32px}}
+#plan{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;white-space:nowrap;font:700 15px/1 var(--eng);color:var(--soft)}#plan::-webkit-scrollbar{display:none}#plan svg{width:16px;height:16px;flex:none}#plan>svg{width:12px;height:12px;opacity:.6}
+#plan button,#plan span{flex:none;display:flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:9px}#plan button{border:1.5px solid var(--line);background:#fff;color:var(--ink)}#plan span{padding:0 4px}#plan em{font:400 14px/36px B612,sans-serif}#plan i{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}#plan .jetzt{background:var(--ink);border-color:var(--ink);color:#fff}#plan .jetzt b{margin-left:4px;padding-left:9px;border-left:1px solid rgba(255,255,255,.35)}
+.hk q{position:absolute;right:4px;top:11px;display:flex;flex-direction:column;gap:2px;quotes:none}.hk q s{width:6px;height:6px;border-radius:50%;border:1.3px solid #d9711b}.hk q s.v{background:#ff8a1c}
+.voll #bef,.voll #plan{display:none}
+@media(min-width:760px){#fl{grid-template-columns:repeat(6,minmax(0,112px));flex:0 1 700px}#unten{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);gap:4px 12px;align-items:center}#fl{grid-row:1/3}#plan{margin:0;grid-column:2}#bef{margin:0;grid-column:2;flex:1 1 300px;max-width:520px}#bef button{min-height:56px}.hk img{height:32px}}
 </style>
-<div id="bef" hidden></div><div id="fl"></div>
+<div id="plan" hidden aria-label="Ablauf"></div><div id="bef" hidden></div><div id="fl"></div>
 </section>
 
 <header id="title"><h1>Kufengeneral</h1><p>Du zeichnest den Weg. Geflogen wird von selbst.</p></header>
@@ -152,7 +156,8 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 
 <style>
 #mL{display:grid;gap:7px}#mL button{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left;background:var(--lo);border-radius:12px;padding:6px 12px 7px 6px}#mL img{width:92px;height:54px;object-fit:contain;grid-row:span 2}#mL b{font-size:17px;line-height:1.2}#mL .p{font:700 19px/1 var(--eng);text-align:right;white-space:nowrap}#mL p{margin:0;grid-column:2/-1;font-size:13px;line-height:1.35;color:var(--soft)}#mL button.no{opacity:.62}#mL button.no .p{color:var(--sig)}#mL button:not(.no) .p{color:var(--go)}
-#mT{margin:0 0 10px;color:var(--soft);font-size:15px}
+#uL{display:grid;gap:6px}#uL button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;background:var(--lo);border-radius:12px;padding:8px 13px 9px}#uL b{font-size:16px;line-height:1.3}#uL p{margin:0;grid-column:1/-1;font-size:13px;line-height:1.35;color:var(--soft)}#uL .p{font:700 18px/1.2 var(--eng);color:var(--go);white-space:nowrap}#uL .no{opacity:.62}#uL .no .p{color:var(--sig)}#uL .da .p{color:var(--soft)}
+#mT,#uT{margin:0 0 10px;color:var(--soft);font-size:15px}
 #kL{display:grid;gap:6px}#kL button{text-align:left;background:var(--lo);border-radius:12px;padding:8px 13px;min-height:52px}#kL b{display:block;font-size:16px;line-height:1.25}#kL span{font-size:13px;color:var(--soft);line-height:1.3}#kL button[aria-checked=true]{background:var(--ink);color:#fff}#kL button[aria-checked=true] span{color:#c5d0d6}
 #eT{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:0;font-size:15px;margin:10px 0 4px}#eT>*{padding:7px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}#eT b{text-align:right}#eT .k{border-top:0;font-size:13px;text-align:right;color:var(--ink);font-weight:700}#eT .k::before{content:"";display:block;width:24px;height:7px;border-radius:2px;background:var(--c);margin:0 0 4px auto}
 #eS{margin:0;color:var(--soft)}
@@ -160,6 +165,7 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 </style>
 <div id="dunkel" class="dunkel" hidden></div>
 <section id="markt" class="sheet" hidden aria-label="Hubschrauber kaufen"><h2>Hubschrauber kaufen</h2><p id="mT"></p><div id="mL"></div><div class="acts"><button class="main" id="mZu" style="background:var(--ink)">Schließen</button></div></section>
+<section id="ausbau" class="sheet" hidden aria-label="Maschine ausbauen"><h2 id="uH">Ausbauen</h2><p id="uT"></p><div id="uL"></div><div class="acts"><button class="main" id="uZu" style="background:var(--ink)">Fertig</button></div></section>
 <section id="kits" class="sheet" hidden aria-label="Ladung wählen"><h2 id="kH">Wen nimmt er mit?</h2><div id="kL" role="radiogroup"></div></section>
 <section id="ende" class="sheet" hidden aria-label="Ergebnis"><h2 id="eH"></h2><p id="eS"></p><div id="eT"></div><div class="acts"><button id="eM">Menü</button><button class="main" id="eN">Noch ein Gefecht</button></div></section>
 
