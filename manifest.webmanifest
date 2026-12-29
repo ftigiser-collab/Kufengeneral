@@ -1,0 +1,33 @@
+{
+  "id": "/Kufengeneral/",
+  "name": "Kufengeneral",
+  "short_name": "Kufengeneral",
+  "description": "Hubschrauber-Autobattler: Du zeichnest die Flugwege, den Rest macht die Truppe.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#15212b",
+  "theme_color": "#15212b",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
