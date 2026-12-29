@@ -17,14 +17,14 @@ HK.W = {
   mg:     { r: 96, cd: 1.7, n: 6, acc: .25, d: [10, 4, .4, 2.2], snd: 'mg' },
   sniper: { r: 165, cd: 4.4, n: 1, acc: .74, d: [92, 12, 1, 9], snd: 'sniper' },
   rpg:    { r: 95, cd: 8.5, n: 1, acc: .8, d: [32, 225, 200, 105], proj: 'rocket', v: 66, sp: 3.4, low: 1, min: 8 },
-  manpad: { r: 235, cd: 15, n: 1, acc: .9, d: [0, 0, 0, 150], proj: 'sam', v: 104, air: 1, lock: 1.5 },
+  manpad: { r: 225, cd: 24, n: 1, acc: .9, d: [0, 0, 0, 150], proj: 'sam', v: 104, air: 1, lock: 2.2 },
   hmg:    { r: 108, cd: 1.35, n: 5, acc: .34, d: [13, 12, 2.6, 5], snd: 'hmg' },
   ac20:   { r: 118, cd: 1.35, n: 4, acc: .4, d: [18, 24, 10, 8], snd: 'ac' },
   ac30:   { r: 128, cd: 1.35, n: 4, acc: .4, d: [22, 34, 20, 10], snd: 'ac', sp: 1.6 },
   cannon: { r: 185, cd: 6.2, n: 1, acc: .82, d: [68, 290, 250, 0], proj: 'shell', v: 190, sp: 5 },
-  flak:   { r: 170, cd: 1.35, n: 6, acc: .26, d: [13, 12, 4, 13], snd: 'ac', pref: 'a' },
-  samv:   { r: 285, cd: 14, n: 1, acc: .92, d: [0, 0, 0, 165], proj: 'sam', v: 118, air: 1, lock: 1.4 },
-  sam:    { r: 380, cd: 10, n: 1, acc: .95, d: [0, 0, 0, 185], proj: 'sam', v: 132, air: 1, lock: 1.3 },
+  flak:   { r: 165, cd: 1.6, n: 6, acc: .22, d: [13, 12, 4, 13], snd: 'ac', pref: 'a' },
+  samv:   { r: 275, cd: 23, n: 1, acc: .92, d: [0, 0, 0, 165], proj: 'sam', v: 118, air: 1, lock: 2 },
+  sam:    { r: 370, cd: 17, n: 1, acc: .95, d: [0, 0, 0, 185], proj: 'sam', v: 132, air: 1, lock: 1.9 },
   // Bordwaffen. arc = halber Schusswinkel zur Nase
   // side = Waffe in der Seitentür mit eigenem Schützen: die erste rechts, die zweite links
   door:   { r: 108, cd: 1.1, n: 6, acc: .24, d: [10, 5, .5, 3.5], snd: 'mg', arc: 1.15, side: 1 },
@@ -50,6 +50,11 @@ HK.U = {
   apc:    { name: 'Radpanzer', cl: 'h', hp: 850, sp: 12, w: ['ac30'], k: 3, val: 180, len: 7 },
   tank:   { name: 'Kampfpanzer', cl: 'h', hp: 1200, sp: 9.5, w: ['cannon', 'mg'], k: 3, val: 240, len: 6.6 },
   flak:   { name: 'Flugabwehrpanzer', cl: 'l', hp: 520, sp: 12, w: ['samv', 'flak'], k: 1, val: 210, len: 4.6, ad: 1 },
+  lkw:    { name: 'Lastwagen', cl: 'l', hp: 240, sp: 8, w: [], k: 0, val: 90, len: 6 },
+  // Leute, die man abholt: kämpfen nicht und werden nicht beschossen
+  pilot:  { name: 'Besatzung', cl: 'i', hp: 100, sp: 5, w: [], k: 0, val: 0, zivil: 1 },
+  zivil:  { name: 'Zivilist', cl: 'i', hp: 100, sp: 4.2, w: [], k: 0, val: 0, zivil: 1 },
+  vip:    { name: 'Überläufer', cl: 'i', hp: 100, sp: 5, w: [], k: 0, val: 0, zivil: 1 },
   // feste Stellungen
   rturm:  { name: 'SAM-Stellung', cl: 'l', hp: 620, sp: 0, w: ['sam'], k: 0, val: 230, fix: 1, ad: 1 },
   fsam:   { name: 'FOB-Flugabwehr', cl: 'l', hp: 560, sp: 0, w: ['samv'], k: 0, val: 210, fix: 1, ad: 1 },
@@ -84,6 +89,7 @@ HK.A = {
   viper:   { t: 0, name: 'Viper', role: 'K', hp: 500, sp: 51, cost: 1700, fl: 3, R: 9, w: ['chain', 'hrock'], txt: 'Schmal, wendig, viele Raketen gegen Infanterie.' },
   apache:  { t: 0, name: 'Apache', role: 'K', hp: 680, sp: 45, cost: 2300, fl: 4, R: 10, w: ['chain', 'atgm', 'hrock'], txt: 'Panzerjäger mit Bordkanone und Lenkraketen.' },
   comanche: { t: 0, name: 'Comanche', role: 'K', hp: 480, sp: 53, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber: Flugabwehr erfasst ihn erst auf halbe Entfernung.' },
+  dustoff: { t: 0, name: 'MediVac', role: 'M', hp: 520, sp: 48, cost: 900, fl: 3, R: 9, w: [], seat: 8, txt: 'Fliegendes Lazarett. Holt Verwundete am Boden ab, an Bord bleiben sie stabil.' },
   // ---- Karsk
   hoplite: { t: 1, name: 'Hoplite', role: 'T', hp: 330, sp: 47, cost: 700, fl: 2, R: 7, w: ['door'], seat: 6, kit: INF, txt: 'Alter, zäher Kleintransporter mit einem MG in der Tür.' },
   helix:   { t: 1, name: 'Helix', role: 'T', hp: 540, sp: 46, cost: 1200, fl: 3, R: 8, w: ['door', 'door'], seat: 8, kit: INF, txt: 'Zwei Rotoren übereinander, kein Heckrotor. Passt in kleine Lücken.' },
@@ -94,6 +100,7 @@ HK.A = {
   hind:    { t: 1, name: 'Hind', role: 'K', hp: 780, sp: 50, cost: 2300, fl: 4, R: 10, w: ['mini', 'hrock'], seat: 6, kit: INF, txt: 'Setzt einen Trupp ab und bleibt danach als Kampfhubschrauber.' },
   hokum:   { t: 1, name: 'Hokum', role: 'K', hp: 560, sp: 52, cost: 2400, fl: 4, R: 9, w: ['chain', 'hrock', 'atgm'], txt: 'Koaxialrotor, extrem wendig, alle drei Waffenarten.' },
   geist:   { t: 1, name: 'Geist', role: 'K', hp: 500, sp: 52, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber mit Koaxialrotor. Flugabwehr sieht ihn erst spät.' },
+  hipmed:  { t: 1, name: 'MediVac Hip', role: 'M', hp: 640, sp: 44, cost: 1050, fl: 3, R: 11, w: [], seat: 12, txt: 'Großes fliegendes Lazarett mit zwölf Plätzen. An Bord bleiben Verwundete stabil.' },
   // ---- Falkenried
   gazelle: { t: 2, name: 'Gazelle', role: 'T', hp: 230, sp: 57, cost: 500, fl: 2, R: 6, w: [], seat: 3, kit: INF, txt: 'Winzig und billig, dreht im Handumdrehen um.' },
   huey:    { t: 2, name: 'Huey', role: 'T', hp: 430, sp: 44, cost: 850, fl: 2, R: 8, w: ['door', 'door'], seat: 8, kit: INF, txt: 'Der Teppichklopfer. Günstig, Bordschützen an den Türen.' },
@@ -102,11 +109,14 @@ HK.A = {
   bo105:   { t: 2, name: 'BO 105', role: 'K', hp: 300, sp: 50, cost: 950, fl: 2, R: 7, w: ['atgm'], far: 1, txt: 'Lauert auf Abstand und trifft Panzer mit Lenkraketen.' },
   lynx:    { t: 2, name: 'Lynx', role: 'K', hp: 420, sp: 60, cost: 1500, fl: 3, R: 8, w: ['bmg', 'hrock'], seat: 4, kit: INF, txt: 'Schnellster Kampfhubschrauber. Setzt einen kleinen Trupp ab und bleibt.' },
   tiger:   { t: 2, name: 'Tiger', role: 'K', hp: 580, sp: 49, cost: 2150, fl: 4, R: 9, w: ['chain', 'hrock', 'atgm'], txt: 'Schlanker Allrounder mit drei Waffenarten.' },
-  kauz:    { t: 2, name: 'Kauz', role: 'K', hp: 470, sp: 54, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber: Flugabwehr erfasst ihn erst auf halbe Entfernung.' }
+  kauz:    { t: 2, name: 'Kauz', role: 'K', hp: 470, sp: 54, cost: 2600, fl: 3, R: 9, stl: .5, w: ['chain', 'atgm'], txt: 'Tarnhubschrauber: Flugabwehr erfasst ihn erst auf halbe Entfernung.' },
+  christoph: { t: 2, name: 'MediVac 105', role: 'M', hp: 330, sp: 53, cost: 650, fl: 2, R: 7, w: [], seat: 5, txt: 'Klein, schnell, billig. Holt bis zu fünf Verwundete, an Bord bleiben sie stabil.' }
 };
+// Ruhiger Flug: Reisetempo als Anteil des Höchsttempos, größtes Steigen und Sinken in m/s
+HK.FLUG = { ruhe: .72, steig: 4.6, sink: 3.4 };
 // Ausstieg: b Außenbank, t Seitentüren, r Heckrampe
 const AUS = { bird: 'b', chinook: 'r', hip: 'r', halo: 'r', nh90: 'r', stallion: 'r' };
-for (const k in HK.A) { const a = HK.A[k]; a.id = k; a.fl = 1; a.aus = AUS[k] || 't'; a.seat = a.seat || 0; a.kit = a.kit || [] }
+for (const k in HK.A) { const a = HK.A[k]; a.id = k; a.sp = Math.round(a.sp * HK.FLUG.ruhe * 10) / 10; a.fl = 1; a.aus = AUS[k] || 't'; a.seat = a.seat || 0; a.kit = a.kit || [] }
 HK.fleet = t => Object.values(HK.A).filter(a => a.t === t);
 // Startaufstellung: drei Maschinen je Seite, ungefähr gleich viel wert
 HK.START = [['bird', 'hawk', 'kiowa'], ['hoplite', 'helix', 'salam'], ['huey', 'huey', 'bo105']];
@@ -129,7 +139,7 @@ HK.GELD = {
   start: 3050, passiv: 2.5,
   kopf: 19, brenn: 17, fahrzeug: 140,       // je abgesetztem Soldaten, Aufschlag am Brennpunkt, je Fahrzeug
   weit: 260,                                // so weit muss der Absetzpunkt vom Einladen entfernt sein
-  treffer: 1, heli: .38, trupp: .25, posten: 80, fob: 120   // Anteil am Wert je Abschuss; Anteil für Abschüsse abgesetzter Trupps
+  treffer: 1, heli: .38, trupp: .25, posten: 80, fob: 120, retten: [95, 60, 35]   // Anteil am Wert je Abschuss; Anteil für Abschüsse abgesetzter Trupps
 };
 HK.DIFF = [
   { id: 0, name: 'Leicht', inc: .5, kraft: .74, think: 8, sloppy: .8, max: 4 },
@@ -138,11 +148,16 @@ HK.DIFF = [
 ];
 HK.MAPS = {
   tal: { name: 'Flusstal', txt: 'Bewaldete Höhenzüge, Felder, ein Fluss quer durchs Tal' },
+  stadt: { name: 'Wüstenstadt', th: 'wueste', stadt: 1, txt: 'Hochhäuser mitten in der Wüste, auf den Dächern mit H kannst du landen' },
   wueste: { name: 'Wadi', txt: 'Tafelberge und offene Wüste, wenig Deckung' },
   winter: { name: 'Winterpass', txt: 'Hohe verschneite Rücken, dichter Nadelwald' }
 };
+// Verwundete: Rot, Gelb, Grün. Sekunden, bis Hilfe zu spät kommt, Tempo zum Hubschrauber, Farbe
+HK.TRIAGE = [{ n: 'Rot', s: 270, v: 1.5, c: '#d9311b', w: 3 }, { n: 'Gelb', s: 440, v: 1.7, c: '#e0a000', w: 4 }, { n: 'Grün', s: 720, v: 2.4, c: '#1d7a3e', w: 4 }];
 // Zone: Radius, Hot Zone, Sekunden je Wertung. Kräfte je Seite
-HK.ZONE = { r: 135, hot: 40, tick: 5, wander: 80 };
+HK.ZONE = { r: 135, hot: 40, tick: 7, wander: 110 };
 HK.KRAFT = { inf: 46, veh: 4, camp: 22, spawn: 2.6, vt: 75, depot: 60 };
 HK.FOBMAX = 2;
+// Dächer: Diese Leute bleiben oben und schießen weiter, die anderen laufen durchs Treppenhaus auf die Straße
+HK.DACH = { bleibt: { sniper: 1, at: 1, aa: 1, mg: 1 }, max: 10, weit: 1.25 };
 if (typeof module !== 'undefined') module.exports = HK;

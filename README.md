@@ -26,6 +26,8 @@ Hubschrauber-Autobattler fürs Handy, Ableger von Heiße Kufen. Du bist nur der 
 | Karte schieben, zoomen | ein Finger auf freier Fläche, zwei Finger | ziehen, Mausrad |
 | Mitfliegen groß | Livebild antippen | F oder M |
 | Abbrechen und heim | Taste „Zur Basis“ auf der Karte und im Mitflug | H |
+| Pause | Taste auf der Karte und im Mitflug | Leertaste |
+| Legende | Fragezeichen auf der Karte | L |
 | Livebild oder Flottenleiste einklappen | Griff antippen, am Livebild auch ziehen | |
 | Kamera wechseln | Taste im Livebild | C |
 | Pause | Taste auf der Karte | Leertaste |
@@ -68,3 +70,21 @@ Verwendet: [three.js](https://threejs.org) r159 (MIT), Schriften B612 und Saira 
 Gezeichnete Linien laufen durch `HK.linie(P, mpp)` in `sim.js`. `mpp` ist der Kartenmaßstab in Metern je Bildpunkt: Auf der ganzen Karte sind wenige Bildpunkte Fingerzittern schon 20 Meter. Die Linie wird deshalb als elastisches Band gerechnet (`band`), das nur wenige Bildpunkte vom Gezeichneten abweicht und dabei die Rollbewegung klein hält. Enge Umkehrungen bleiben als J-Hook stehen.
 
 `M.hind` in `welt.js` enthält alle Hindernisse mit wahrer Oberkante (Häuser, Kirchtürme, Masten, Lagerbauten, Wahrzeichen). `M.dach` liefert die Höhe, die zu überfliegen ist, `M.platz` prüft einen Landeplatz auf Rotorfreiheit. Neue Bauten in `bauten.js` müssen dort eingetragen werden.
+
+## Ruhiger Flug
+
+Alle Kräfte bauen sich auf, statt sofort da zu sein. `HK.FLUG` in `data.js` stellt Reisetempo, größtes Steigen und Sinken ein. `hub` begrenzt den Ruck senkrecht, `plan` waagrecht, `shape` formt den Anflug.
+
+## Karten
+
+`HK.MAPS` nennt die Karten. `th` ist die Landschaft, `stadt: 1` setzt das Straßenraster mit Hochhäusern um die Zone. Dächer mit `dach` tragen Landeplätze. Zwei davon sind Außenposten, die nur Truppen auf dem Dach einnehmen können. Scharfschützen, MG, Panzerjäger und Fliegerfäuste bleiben oben, die anderen kommen über das Treppenhaus auf die Straße.
+
+## Verwundete und MediVac
+
+Eigene Soldaten können verwundet liegen bleiben, eingeteilt nach `HK.TRIAGE` in Rot, Gelb und Grün mit Restzeit. Ein Sanitäter in der Nähe verschafft Zeit. Jeder Hubschrauber mit Sitzen kann sie holen, an Bord des MediVac bleiben sie stabil.
+
+## Aufträge
+
+`auftrag.js` enthält sieben Arten mit je vier bis fünf Wendungen, im Gefecht nebenbei oder als Spielart „Einsätze“ (sechs nacheinander, bei drei Fehlschlägen ist Schluss). Eine neue Art ist ein Eintrag in `ARTEN` mit `start`, `tick` und bei Bedarf `ende`.
+
+Prüfen: `node test/ablauf.js` und `node test/auftrag.js`.

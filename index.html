@@ -71,7 +71,7 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #fac button::before{content:"";width:34px;height:11px;border-radius:3px;background:var(--c)}
 #fac button[aria-checked=true]{background:var(--ink);color:#fff}
 #about{margin:0 0 8px;font-size:14px;line-height:1.35;color:var(--soft);min-height:2.7em}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zwei label,.lb{display:block;font-size:13px;color:var(--soft);margin:0 0 2px 4px}.zwei .row button{font:700 16px/1 var(--eng)}
+.eng button{font:700 16px/1 var(--eng)}#lenB.aus{opacity:.35;pointer-events:none}.zwei{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zwei label,.lb{display:block;font-size:13px;color:var(--soft);margin:0 0 2px 4px}.zwei .row button{font:700 16px/1 var(--eng)}
 .acts{display:flex;gap:8px;margin-top:6px}
 .acts button{flex:1 1 0;min-height:52px;border-radius:12px;background:var(--lo);font-size:16px;padding:0 8px;line-height:1.15}
 .acts .main{background:var(--sig);color:#fff;font-weight:700;flex-grow:2;position:relative;overflow:hidden}
@@ -90,10 +90,12 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #stand b{display:block;font-size:20px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
 #stand i{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--c);transition:width .5s}
 #stand div::before{content:"";position:absolute;right:7px;top:7px;width:10px;height:10px;border-radius:2px;background:var(--c)}
+#stand.ein div::before{display:none}
 #stand .hold{background:color-mix(in srgb,var(--c) 24%,#fff)}
 .sq{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.93);display:grid;place-items:center}.sq svg{width:22px;height:22px}
 #bMenu{position:absolute;top:var(--t);right:var(--r)}
 #bBasisK{position:absolute;right:var(--r);bottom:60px;display:none}.voll #bBasisK:not([hidden]){display:flex}
+#bPauseK{display:none}.voll #bPauseK{display:grid}#bPauseK.on{background:var(--sig);color:#fff}.voll #was{max-width:calc(100% - 232px)}
 .voll #kn{bottom:20px}.voll #bBasisK{bottom:72px}.voll #was{bottom:20px}.voll #scha{bottom:66px}
 #kn{position:absolute;right:var(--r);bottom:8px;display:flex;gap:6px;align-items:center}
 #kn #bCam{height:44px;border-radius:11px;background:rgba(255,255,255,.93);padding:0 11px;display:flex;align-items:center;gap:7px;font:700 16px/1 var(--eng)}#bCam svg{width:20px;height:20px}
@@ -108,17 +110,19 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 <button id="hin" class="hud" aria-label="Mitfliegen, Livebild groß" hidden></button>
 <div id="stand" class="hud"></div>
 <button id="bMenu" class="sq hud" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<p id="funk" class="hud" style="margin:0" aria-live="polite"></p>
+<div id="aufK" class="hud" hidden></div><p id="funk" class="hud" style="margin:0" aria-live="polite"></p>
 <svg id="scha" class="hud" viewBox="0 0 46 66" role="img" aria-label="Schaden" hidden><circle id="z-rotor" cx="23" cy="22" r="19" stroke-width="3.500"/><path id="z-rumpf" d="M23 6c5 0 7 6 7 13s-2 13-7 13-7-6-7-13 2-13 7-13z" stroke="none"/><rect id="z-trieb" x="19.500" y="21" width="7" height="9" rx="2" stroke="#10181e" stroke-width="1.500"/><path id="z-heck" d="M21.500 34h3l-.5 20h5v5H17v-5h5z" stroke="none"/></svg><div id="was" class="hud"></div><div id="sam" class="hud" hidden>SAM erfasst uns</div>
-<button id="bBasisK" class="basis hud" hidden></button><div id="kn" class="hud"><button id="bCam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span id="camT">Regie</span></button><button id="bVoll" class="sq" aria-label="Livebild groß oder Karte zeigen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<button id="bBasisK" class="basis hud" hidden></button><div id="kn" class="hud"><button id="bCam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span id="camT">Regie</span></button><button id="bPauseK" class="sq" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button id="bVoll" class="sq" aria-label="Livebild groß oder Karte zeigen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </main>
 
 <section id="lage" aria-label="Lagekarte">
 <style>
 #kasse{position:absolute;left:var(--l);top:8px;background:rgba(255,255,255,.94);border-radius:11px;padding:5px 11px 6px;font-size:12px;line-height:1.25;color:var(--soft);pointer-events:none}#kasse b{display:block;font-size:19px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
 #zeit{position:absolute;right:var(--r);top:8px;display:flex;background:rgba(255,255,255,.94);border-radius:11px;overflow:hidden}#zeit button{min-width:44px;height:44px;display:grid;place-items:center;font:700 17px/1 var(--eng)}#zeit button+button{border-left:1px solid var(--line)}#zeit svg{width:20px;height:20px}#zeit .on{background:var(--sig);color:#fff}
+#auftrag{position:absolute;left:var(--l);top:62px;display:grid;gap:5px;max-width:min(calc(100% - 20px),340px);z-index:1}#auftrag button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:0 9px;align-items:center;text-align:left;background:rgba(255,255,255,.95);border-radius:11px;padding:7px 11px 7px 9px;min-height:44px;border-left:5px solid #7b2fbf}#auftrag svg{width:20px;height:20px;color:#7b2fbf}#auftrag b{font-size:14px;line-height:1.2}#auftrag em{font:700 15px/1 var(--eng);font-variant-numeric:tabular-nums}#auftrag em.eil{color:var(--sig)}#auftrag span{grid-column:2/-1;font-size:13px;line-height:1.35;color:var(--soft);margin-top:3px}#auftrag .gut{border-color:var(--go)}#auftrag .gut svg,#auftrag .gut em{color:var(--go)}#auftrag .schlecht{border-color:var(--sig)}#auftrag .schlecht svg{color:var(--sig)}
+#aufK{position:absolute;left:var(--l);top:calc(var(--t) + 52px);background:rgba(255,255,255,.93);border-left:5px solid #7b2fbf;border-radius:9px;padding:5px 10px;font-size:13px;line-height:1.25;max-width:calc(100% - var(--l) - var(--r));display:none}.voll #aufK:not([hidden]){display:block}.voll #aufK:not([hidden])~#funk{top:calc(var(--t) + 90px)}#aufK b{font:700 14px/1 var(--eng);font-variant-numeric:tabular-nums;margin-left:7px}
 #tipp{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:15px;line-height:1.35;text-align:center;pointer-events:none}
-#mess{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}#mess.rot{background:var(--sig)}#mess{top:20px}#mess.pz{top:62px}#mess.pz:not([hidden])~#tipp{top:102px}.quer #mess.pz{top:auto;bottom:24px;left:auto;right:var(--r);transform:none}.quer #mess.pz:not([hidden])~#tipp{top:60px}
+#mess{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}#mess.rot{background:var(--sig)}#mess{top:20px}#mess.pz{top:auto;bottom:24px;left:auto;right:var(--r);transform:none}
 #bBasis{position:absolute;left:var(--l);bottom:20px;z-index:2}.quer.kzu #zeit{top:calc(var(--t) + 56px)}
 #wahl{position:absolute;left:0;top:0;display:flex;gap:4px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 3px 16px rgba(10,20,26,.35);z-index:3}
 #wahl{flex-wrap:wrap;max-width:calc(100% - 12px)}#wahl .kette{flex:1 0 100%;display:flex;gap:4px;background:var(--lo);border-radius:9px;padding:3px}#wahl .kette button{flex:1;width:auto;min-height:36px;border-radius:7px;color:var(--ink);font-size:15px}#wahl .kette button[aria-checked=true]{background:var(--ink);color:#fff}#wahl p{flex:1 0 100%;margin:2px 4px 0;font-size:14px;color:var(--soft)}#wahl .d{min-height:46px;width:auto;flex:1 0 auto;padding:0 11px}
@@ -127,7 +131,8 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 </style>
 <canvas id="karte" tabindex="0" aria-label="Lagekarte zum Zeichnen der Flugwege"></canvas>
 <div id="kasse"><b id="geld"></b><span id="eink"></span></div>
-<div id="zeit"><button id="bFit" aria-label="Ganze Karte zeigen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button id="bTempo" aria-label="Tempo">1×</button></div>
+<div id="zeit"><button id="bFit" aria-label="Ganze Karte zeigen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button id="bTempo" aria-label="Tempo">1×</button><button id="bLeg" aria-label="Legende: Zeichen auf der Karte"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4.200 2.700c-.8.400-1.200 1-1.200 1.900M12 17.500v.01"/></svg></button></div>
+<div id="auftrag"></div>
 <button id="bBasis" class="basis" hidden></button><div id="mess" hidden></div><div id="wahl" hidden role="group" aria-label="Was passiert an diesem Punkt"></div><div id="tipp" hidden></div>
 </section>
 
@@ -160,10 +165,9 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 <section id="menu" class="sheet" aria-label="Gefecht einstellen">
   <div class="row" id="fac" role="radiogroup" aria-label="Fraktion"><button role="radio" class="t0" id="fac-0" data-k="0">Nordstern</button><button role="radio" class="t1" id="fac-1" data-k="1">Karsk</button><button role="radio" class="t2" id="fac-2" data-k="2">Falkenried</button></div>
   <p id="about"></p>
-  <div class="row" id="map" role="radiogroup" aria-label="Karte"><button role="radio" id="map-tal" data-k="tal">Flusstal</button><button role="radio" id="map-wueste" data-k="wueste">Wadi</button><button role="radio" id="map-winter" data-k="winter">Winterpass</button></div>
+  <div class="row eng" id="map" role="radiogroup" aria-label="Karte"><button role="radio" id="map-tal" data-k="tal">Flusstal</button><button role="radio" id="map-wueste" data-k="wueste">Wadi</button><button role="radio" id="map-stadt" data-k="stadt">Wüstenstadt</button><button role="radio" id="map-winter" data-k="winter">Winterpass</button></div>
   <div class="row" id="wet" role="radiogroup" aria-label="Licht und Wetter"><button role="radio" id="wet-tag" data-k="tag">Tag</button><button role="radio" id="wet-abend" data-k="abend">Abend</button><button role="radio" id="wet-regen" data-k="regen">Schlechtes Wetter</button></div>
-  <div class="zwei"><div><label id="lG">Seiten</label><div class="row" id="geg" role="radiogroup" aria-labelledby="lG"><button role="radio" id="geg-3" data-k="3">Drei</button><button role="radio" id="geg-2" data-k="2">Zwei</button></div></div><div><label id="lLen">Punkte zum Sieg</label><div class="row" id="len" role="radiogroup" aria-labelledby="lLen"><button role="radio" id="len-60" data-k="60">60</button><button role="radio" id="len-100" data-k="100">100</button><button role="radio" id="len-150" data-k="150">150</button></div></div></div>
-  <label class="lb" id="lDif">Gegnerische Generäle</label><div class="row" id="dif" role="radiogroup" aria-labelledby="lDif"><button role="radio" id="dif-0" data-k="0">Leicht</button><button role="radio" id="dif-1" data-k="1">Mittel</button><button role="radio" id="dif-2" data-k="2">Schwer</button></div>
+  <div class="zwei"><div><label id="lMod">Spielart</label><div class="row" id="mod" role="radiogroup" aria-labelledby="lMod"><button role="radio" id="mod-gefecht" data-k="gefecht">Gefecht</button><button role="radio" id="mod-einsatz" data-k="einsatz">Einsätze</button></div></div><div><label id="lDif">Gegner</label><div class="row" id="dif" role="radiogroup" aria-labelledby="lDif"><button role="radio" id="dif-0" data-k="0">Leicht</button><button role="radio" id="dif-1" data-k="1">Mittel</button><button role="radio" id="dif-2" data-k="2">Schwer</button></div></div><div><label id="lG">Seiten</label><div class="row" id="geg" role="radiogroup" aria-labelledby="lG"><button role="radio" id="geg-3" data-k="3">Drei</button><button role="radio" id="geg-2" data-k="2">Zwei</button></div></div><div id="lenB"><label id="lLen">Punkte zum Sieg</label><div class="row" id="len" role="radiogroup" aria-labelledby="lLen"><button role="radio" id="len-40" data-k="40">40</button><button role="radio" id="len-70" data-k="70">70</button><button role="radio" id="len-100" data-k="100">100</button></div></div></div>
   <div class="acts"><button id="bOpt">Einstellungen</button><button class="main" id="bStart">Gefecht starten<span id="load"></span></button></div>
 </section>
 
@@ -172,12 +176,14 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
   <div class="zeile"><span id="oFunk">Funk, englisch</span><div class="row" id="sFunk" role="radiogroup" aria-labelledby="oFunk"><button role="radio" data-k="1" id="sFunk-1">An</button><button role="radio" data-k="0" id="sFunk-0">Aus</button></div></div>
   <div class="zeile"><span id="oGfx">Grafik</span><div class="row" id="sGfx" role="radiogroup" aria-labelledby="oGfx"><button role="radio" data-k="auto" id="sGfx-auto">Auto</button><button role="radio" data-k="0" id="sGfx-0">Sparsam</button><button role="radio" data-k="2" id="sGfx-2">Schön</button><button role="radio" data-k="3" id="sGfx-3">Voll</button></div></div>
   <div class="zeile"><span id="oHeim">Schwer beschädigt</span><div class="row" id="sHeim" role="radiogroup" aria-labelledby="oHeim"><button role="radio" data-k="1" id="sHeim-1">Dreht ab</button><button role="radio" data-k="0" id="sHeim-0">Fliegt weiter</button></div></div>
+  <div class="zeile"><span id="oAuf">Aufträge im Gefecht</span><div class="row" id="sAuf" role="radiogroup" aria-labelledby="oAuf"><button role="radio" data-k="1" id="sAuf-1">An</button><button role="radio" data-k="0" id="sAuf-0">Aus</button></div></div>
   <div class="zeile"><span id="oTip">Einweisung</span><div class="row" id="sTip" role="radiogroup" aria-labelledby="oTip"><button role="radio" data-k="1" id="sTip-1">Zeigen</button><button role="radio" data-k="0" id="sTip-0">Aus</button></div></div>
   <p id="oInfo"></p><div class="acts"><button id="oAus" hidden>Gefecht beenden</button><button class="main" id="oOk">Fertig</button></div></section>
 
 <style>
 #mL{display:grid;gap:7px}#mL button{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:0 10px;align-items:center;text-align:left;background:var(--lo);border-radius:12px;padding:6px 12px 7px 6px}#mL img{width:92px;height:54px;object-fit:contain;grid-row:span 2}#mL b{font-size:17px;line-height:1.2}#mL .p{font:700 19px/1 var(--eng);text-align:right;white-space:nowrap}#mL p{margin:0;grid-column:2/-1;font-size:13px;line-height:1.35;color:var(--soft)}#mL button.no{opacity:.62}#mL button.no .p{color:var(--sig)}#mL button:not(.no) .p{color:var(--go)}
 #uL{display:grid;gap:6px}#uL button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;text-align:left;background:var(--lo);border-radius:12px;padding:8px 13px 9px}#uL b{font-size:16px;line-height:1.3}#uL p{margin:0;grid-column:1/-1;font-size:13px;line-height:1.35;color:var(--soft)}#uL .p{font:700 18px/1.2 var(--eng);color:var(--go);white-space:nowrap}#uL .no{opacity:.62}#uL .no .p{color:var(--sig)}#uL .da .p{color:var(--soft)}
+#lL h3{margin:12px 0 4px;font-size:15px}#lL h3:first-child{margin-top:0}#lL div{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:4px 10px}#lL p{margin:0;display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;line-height:1.3}#lL canvas{width:46px;height:46px;background:#e6e2cd;border-radius:9px}
 #mT,#uT{margin:0 0 10px;color:var(--soft);font-size:15px}
 #kL{display:grid;gap:6px}#kL button{text-align:left;background:var(--lo);border-radius:12px;padding:8px 13px;min-height:52px}#kL b{display:block;font-size:16px;line-height:1.25}#kL span{font-size:13px;color:var(--soft);line-height:1.3}#kL button[aria-checked=true]{background:var(--ink);color:#fff}#kL button[aria-checked=true] span{color:#c5d0d6}
 #eT{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:0;font-size:15px;margin:10px 0 4px}#eT>*{padding:7px 4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}#eT b{text-align:right}#eT .k{border-top:0;font-size:13px;text-align:right;color:var(--ink);font-weight:700}#eT .k::before{content:"";display:block;width:24px;height:7px;border-radius:2px;background:var(--c);margin:0 0 4px auto}
@@ -188,12 +194,14 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 <section id="markt" class="sheet" hidden aria-label="Hubschrauber kaufen"><h2>Hubschrauber kaufen</h2><p id="mT"></p><div id="mL"></div><div class="acts"><button class="main" id="mZu" style="background:var(--ink)">Schließen</button></div></section>
 <section id="ausbau" class="sheet" hidden aria-label="Maschine ausbauen"><h2 id="uH">Ausbauen</h2><p id="uT"></p><div id="uL"></div><div class="acts"><button class="main" id="uZu" style="background:var(--ink)">Fertig</button></div></section>
 <section id="kits" class="sheet" hidden aria-label="Ladung wählen"><h2 id="kH">Wen nimmt er mit?</h2><div id="kL" role="radiogroup"></div></section>
+<section id="legende" class="sheet" hidden aria-label="Legende"><h2>Zeichen auf der Karte</h2><div id="lL"></div><div class="acts"><button class="main" id="lZu" style="background:var(--ink)">Schließen</button></div></section>
 <section id="ende" class="sheet" hidden aria-label="Ergebnis"><h2 id="eH"></h2><p id="eS"></p><div id="eT"></div><div class="acts"><button id="eM">Menü</button><button class="main" id="eN">Noch ein Gefecht</button></div></section>
 
 <script src="lib/three.min.js"></script>
 <script src="data.js"></script>
 <script src="welt.js"></script>
 <script src="sim.js"></script>
+<script src="auftrag.js"></script>
 <script src="teile.js"></script>
 <script src="anbauten.js"></script>
 <script src="models.js"></script>
