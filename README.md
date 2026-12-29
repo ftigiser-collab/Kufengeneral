@@ -25,6 +25,8 @@ Hubschrauber-Autobattler fürs Handy, Ableger von Heiße Kufen. Du bist nur der 
 |---|---|---|
 | Karte schieben, zoomen | ein Finger auf freier Fläche, zwei Finger | ziehen, Mausrad |
 | Mitfliegen groß | Livebild antippen | F oder M |
+| Abbrechen und heim | Taste „Zur Basis“ auf der Karte und im Mitflug | H |
+| Livebild oder Flottenleiste einklappen | Griff antippen, am Livebild auch ziehen | |
 | Kamera wechseln | Taste im Livebild | C |
 | Pause | Taste auf der Karte | Leertaste |
 | Hubschrauber wählen | Karte unten | 1 bis 6 |
@@ -60,3 +62,9 @@ Reines HTML und JavaScript ohne Build-Schritt.
 Tests: `node test/ablauf.js` prüft alle Befehle des Spielers, `node test/gefechte.js 9` lässt Gefechte durchlaufen (optional Karte und Zahl der Seiten: `node test/gefechte.js 9 tal 2`).
 
 Verwendet: [three.js](https://threejs.org) r159 (MIT), Schriften B612 und Saira Condensed (SIL Open Font License).
+
+## Flugbahn
+
+Gezeichnete Linien laufen durch `HK.linie(P, mpp)` in `sim.js`. `mpp` ist der Kartenmaßstab in Metern je Bildpunkt: Auf der ganzen Karte sind wenige Bildpunkte Fingerzittern schon 20 Meter. Die Linie wird deshalb als elastisches Band gerechnet (`band`), das nur wenige Bildpunkte vom Gezeichneten abweicht und dabei die Rollbewegung klein hält. Enge Umkehrungen bleiben als J-Hook stehen.
+
+`M.hind` in `welt.js` enthält alle Hindernisse mit wahrer Oberkante (Häuser, Kirchtürme, Masten, Lagerbauten, Wahrzeichen). `M.dach` liefert die Höhe, die zu überfliegen ist, `M.platz` prüft einen Landeplatz auf Rotorfreiheit. Neue Bauten in `bauten.js` müssen dort eingetragen werden.

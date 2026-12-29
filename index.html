@@ -36,8 +36,22 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #lage{position:fixed;left:0;right:0;top:var(--kh,34vh);bottom:var(--ph,120px)}
 #karte{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #unten{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:6px var(--r) var(--b) var(--l);box-shadow:0 -1px 0 rgba(10,20,26,.18)}
-.quer #kino{left:auto;width:44%;height:auto;bottom:var(--ph,120px)}
-.quer #lage{right:44%;top:0}
+.quer #kino{left:auto;width:var(--kw,42%);height:auto;bottom:var(--ph,120px)}
+.quer #lage{right:var(--kw,42%);top:0}
+#view{object-fit:cover}
+/* eingeklappt: nur noch Punktestand und Menü, der Platz gehört der Karte */
+.kzu{--kz:calc(var(--t) + 62px)}
+.kzu #kino{height:var(--kz);background:var(--ink)}.kzu #lage{top:var(--kz)}
+.kzu #view,.kzu #kn,.kzu #was,.kzu #scha,.kzu #funk,.kzu #sam{display:none!important}
+.quer.kzu #kino{width:min(46%,430px);background:none;pointer-events:none;z-index:2}.quer.kzu #lage{right:0;top:0}
+.griff{position:fixed;z-index:4;width:76px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 6px rgba(10,20,26,.4);display:grid;place-items:center;touch-action:none;color:var(--ink)}
+.griff::before{content:"";position:absolute;inset:-9px -14px}
+.griff svg{width:22px;height:22px;stroke-width:2.6;transition:transform .2s}
+#gKino{left:50%;top:var(--kh,34vh);transform:translate(-50%,-50%)}.kzu #gKino{top:var(--kz)}.kzu #gKino svg{transform:rotate(180deg)}
+.quer #gKino{left:auto;right:var(--kw,42%);top:calc((100% - var(--ph,120px))/2);width:26px;height:76px;transform:translate(50%,-50%)}.quer #gKino::before{inset:-14px -9px}.quer #gKino svg{transform:rotate(90deg)}
+.quer.kzu #gKino{right:0;top:calc((100% - var(--ph,120px))/2 + 26px);transform:translate(0,-50%);border-radius:13px 0 0 13px}.quer.kzu #gKino svg{transform:rotate(-90deg)}
+#gUnten{left:50%;bottom:var(--ph,120px);transform:translate(-50%,50%)}.quer:not(.voll) #gUnten{left:calc((100% - var(--kw,42%))/2)}.quer.kzu:not(.voll) #gUnten{left:50%}#gUnten svg{transform:rotate(180deg)}.uzu #gUnten svg{transform:none}
+.basis{display:flex;align-items:center;gap:7px;min-height:46px;padding:0 14px 0 11px;border-radius:12px;background:var(--ink);color:#fff;font:700 17px/1 var(--eng);box-shadow:0 2px 10px rgba(10,20,26,.35)}.basis svg{width:22px;height:22px}
 .voll #kino{left:0;width:100%;height:auto;bottom:var(--ph,120px)}
 .voll #lage{visibility:hidden}
 .menu #kino{left:0;width:100%;height:auto;bottom:0}
@@ -79,6 +93,8 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #stand .hold{background:color-mix(in srgb,var(--c) 24%,#fff)}
 .sq{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.93);display:grid;place-items:center}.sq svg{width:22px;height:22px}
 #bMenu{position:absolute;top:var(--t);right:var(--r)}
+#bBasisK{position:absolute;right:var(--r);bottom:60px;display:none}.voll #bBasisK:not([hidden]){display:flex}
+.voll #kn{bottom:20px}.voll #bBasisK{bottom:72px}.voll #was{bottom:20px}.voll #scha{bottom:66px}
 #kn{position:absolute;right:var(--r);bottom:8px;display:flex;gap:6px;align-items:center}
 #kn #bCam{height:44px;border-radius:11px;background:rgba(255,255,255,.93);padding:0 11px;display:flex;align-items:center;gap:7px;font:700 16px/1 var(--eng)}#bCam svg{width:20px;height:20px}
 #was{position:absolute;left:var(--l);bottom:9px;color:#fff;text-shadow:0 1px 3px rgba(5,12,16,.95),0 0 10px rgba(5,12,16,.6);font-size:13px;line-height:1.3;max-width:50%}
@@ -94,7 +110,7 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 <button id="bMenu" class="sq hud" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <p id="funk" class="hud" style="margin:0" aria-live="polite"></p>
 <svg id="scha" class="hud" viewBox="0 0 46 66" role="img" aria-label="Schaden" hidden><circle id="z-rotor" cx="23" cy="22" r="19" stroke-width="3.500"/><path id="z-rumpf" d="M23 6c5 0 7 6 7 13s-2 13-7 13-7-6-7-13 2-13 7-13z" stroke="none"/><rect id="z-trieb" x="19.500" y="21" width="7" height="9" rx="2" stroke="#10181e" stroke-width="1.500"/><path id="z-heck" d="M21.500 34h3l-.5 20h5v5H17v-5h5z" stroke="none"/></svg><div id="was" class="hud"></div><div id="sam" class="hud" hidden>SAM erfasst uns</div>
-<div id="kn" class="hud"><button id="bCam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span id="camT">Regie</span></button><button id="bVoll" class="sq" aria-label="Livebild groß oder Karte zeigen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<button id="bBasisK" class="basis hud" hidden></button><div id="kn" class="hud"><button id="bCam" aria-label="Kamera wechseln"><svg viewBox="0 0 24 24"><path d="M3 8h12v9H3zM15 11l6-3v9l-6-3"/></svg><span id="camT">Regie</span></button><button id="bVoll" class="sq" aria-label="Livebild groß oder Karte zeigen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 </main>
 
 <section id="lage" aria-label="Lagekarte">
@@ -102,7 +118,8 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #kasse{position:absolute;left:var(--l);top:8px;background:rgba(255,255,255,.94);border-radius:11px;padding:5px 11px 6px;font-size:12px;line-height:1.25;color:var(--soft);pointer-events:none}#kasse b{display:block;font-size:19px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
 #zeit{position:absolute;right:var(--r);top:8px;display:flex;background:rgba(255,255,255,.94);border-radius:11px;overflow:hidden}#zeit button{min-width:44px;height:44px;display:grid;place-items:center;font:700 17px/1 var(--eng)}#zeit button+button{border-left:1px solid var(--line)}#zeit svg{width:20px;height:20px}#zeit .on{background:var(--sig);color:#fff}
 #tipp{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;font-size:15px;line-height:1.35;text-align:center;pointer-events:none}
-#mess{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}#mess.rot{background:var(--sig)}#mess.pz{top:auto;bottom:10px}
+#mess{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}#mess.rot{background:var(--sig)}#mess{top:20px}#mess.pz{top:62px}#mess.pz:not([hidden])~#tipp{top:102px}.quer #mess.pz{top:auto;bottom:24px;left:auto;right:var(--r);transform:none}.quer #mess.pz:not([hidden])~#tipp{top:60px}
+#bBasis{position:absolute;left:var(--l);bottom:20px;z-index:2}.quer.kzu #zeit{top:calc(var(--t) + 56px)}
 #wahl{position:absolute;left:0;top:0;display:flex;gap:4px;background:#fff;border-radius:14px;padding:5px;box-shadow:0 3px 16px rgba(10,20,26,.35);z-index:3}
 #wahl{flex-wrap:wrap;max-width:calc(100% - 12px)}#wahl .kette{flex:1 0 100%;display:flex;gap:4px;background:var(--lo);border-radius:9px;padding:3px}#wahl .kette button{flex:1;width:auto;min-height:36px;border-radius:7px;color:var(--ink);font-size:15px}#wahl .kette button[aria-checked=true]{background:var(--ink);color:#fff}#wahl p{flex:1 0 100%;margin:2px 4px 0;font-size:14px;color:var(--soft)}#wahl .d{min-height:46px;width:auto;flex:1 0 auto;padding:0 11px}
 #wahl button{width:66px;min-height:58px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 14px/1 var(--eng);color:var(--c,var(--ink))}#wahl button svg{width:24px;height:24px}
@@ -111,7 +128,7 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 <canvas id="karte" tabindex="0" aria-label="Lagekarte zum Zeichnen der Flugwege"></canvas>
 <div id="kasse"><b id="geld"></b><span id="eink"></span></div>
 <div id="zeit"><button id="bFit" aria-label="Ganze Karte zeigen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button><button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button><button id="bTempo" aria-label="Tempo">1×</button></div>
-<div id="mess" hidden></div><div id="wahl" hidden role="group" aria-label="Was passiert an diesem Punkt"></div><div id="tipp" hidden></div>
+<button id="bBasis" class="basis" hidden></button><div id="mess" hidden></div><div id="wahl" hidden role="group" aria-label="Was passiert an diesem Punkt"></div><div id="tipp" hidden></div>
 </section>
 
 <section id="unten" aria-label="Flotte">
@@ -129,12 +146,16 @@ body:not(.menu) #title,body:not(.menu) #menu{display:none}
 #plan{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 6px;white-space:nowrap;font:700 15px/1 var(--eng);color:var(--soft)}#plan::-webkit-scrollbar{display:none}#plan svg{width:16px;height:16px;flex:none}#plan>svg{width:12px;height:12px;opacity:.6}
 #plan button,#plan span{flex:none;display:flex;align-items:center;gap:5px;min-height:36px;padding:0 10px;border-radius:9px}#plan button{border:1.5px solid var(--line);background:#fff;color:var(--ink)}#plan span{padding:0 4px}#plan em{font:400 14px/36px B612,sans-serif}#plan i{font-style:normal;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px}#plan .jetzt{background:var(--ink);border-color:var(--ink);color:#fff}#plan .jetzt b{margin-left:4px;padding-left:9px;border-left:1px solid rgba(255,255,255,.35)}
 .hk q{position:absolute;right:4px;top:11px;display:flex;flex-direction:column;gap:2px;quotes:none}.hk q s{width:6px;height:6px;border-radius:50%;border:1.3px solid #d9711b}.hk q s.v{background:#ff8a1c}
-.voll #bef,.voll #plan{display:none}
-@media(min-width:760px){#fl{grid-template-columns:repeat(6,minmax(0,112px));flex:0 1 700px}#unten{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);gap:4px 12px;align-items:center}#fl{grid-row:1/3}#plan{margin:0;grid-column:2}#bef{margin:0;grid-column:2;flex:1 1 300px;max-width:520px}#bef button{min-height:56px}.hk img{height:32px}}
+.voll #bef,.voll #plan,.uzu #bef,.uzu #plan{display:none}
+.uzu .hk{min-height:40px;padding-bottom:4px}.uzu .hk img,.uzu .hk q,.uzu .hk u{display:none}.uzu .hk span{margin-top:3px}.uzu .hk.neu{grid-auto-flow:column;gap:3px}.uzu .hk.neu svg{width:15px;height:15px}
+#unten{padding-top:16px}
+@media(min-width:760px){#fl{grid-template-columns:repeat(6,minmax(0,112px));flex:0 1 700px}#unten{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,1fr);gap:4px 12px;align-items:center}.uzu #unten{grid-template-columns:1fr}.voll #unten{grid-template-columns:1fr}#fl{grid-row:1/3}#plan{margin:0;grid-column:2}#bef{margin:0;grid-column:2;flex:1 1 300px;max-width:520px}#bef button{min-height:56px}.hk img{height:32px}}
 </style>
 <div id="plan" hidden aria-label="Ablauf"></div><div id="bef" hidden></div><div id="fl"></div>
 </section>
 
+<button id="gKino" class="griff" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-6 7 6"/></svg></button>
+<button id="gUnten" class="griff" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-6 7 6"/></svg></button>
 <header id="title"><h1>Kufengeneral</h1><p>Du zeichnest den Weg. Geflogen wird von selbst.</p></header>
 <section id="menu" class="sheet" aria-label="Gefecht einstellen">
   <div class="row" id="fac" role="radiogroup" aria-label="Fraktion"><button role="radio" class="t0" id="fac-0" data-k="0">Nordstern</button><button role="radio" class="t1" id="fac-1" data-k="1">Karsk</button><button role="radio" class="t2" id="fac-2" data-k="2">Falkenried</button></div>
