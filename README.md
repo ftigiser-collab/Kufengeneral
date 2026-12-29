@@ -29,6 +29,9 @@ Hubschrauber-Autobattler fürs Handy, Ableger von Heiße Kufen. Du bist nur der 
 | Pause | Taste auf der Karte | Leertaste |
 | Hubschrauber wählen | Karte unten | 1 bis 6 |
 
+## Grafikstufen
+„Auto“ wählt nach Gerät und nimmt bei zu wenig Bildern pro Sekunde selbst Auflösung und Aufwand zurück. „Sparsam“ läuft ohne Nachbearbeitung und Gras, „Schön“ ist für Handys gedacht, „Voll“ für den PC. Alle Texturen entstehen beim Laden aus Code.
+
 ## Installieren
 Läuft im Browser und lässt sich über „Zum Startbildschirm hinzufügen“ installieren, danach auch offline. Dafür muss GitHub Pages eingeschaltet sein (Settings → Pages → Branch `main`).
 
@@ -40,7 +43,9 @@ Reines HTML und JavaScript ohne Build-Schritt.
 | `data.js` | Seiten, Waffen, Einheiten, Ladungen (`HK.KIT`), Hubschrauber (`HK.A`), Geld (`HK.GELD`), Schwierigkeit |
 | `welt.js` | Kartengenerator, Sichtlinien, Wegekosten der Bodentruppen |
 | `sim.js` | Gefecht: Trupps, FOBs, Flugführung, Flugabwehr, gegnerische Generäle; läuft auch ohne Grafik |
-| `models.js` | 3D-Modelle, unverändert aus Heiße Kufen |
+| `models.js` | 3D-Modelle aus Heiße Kufen, ergänzt um Blechstöße, Rotorkopf, Bordschützen |
+| `grafik.js` | Bodentexturen, Gras, Bäume, Baustoffe, Nachbearbeitung (Ecken-Schatten, Leuchten, Farbstimmung) |
+| `bauten.js` | Häuser, Lager, Wahrzeichen der Außenposten, Straßenrand; je eine Nah- und Fernfassung |
 | `view.js` | Gelände, Truppen, Effekte, Kameraregie, Ton |
 | `lage.js` | Lagekarte, Zeichnen der Wege |
 | `ui.js` | Menü, Flotte, Einweisung, Spielschleife |
